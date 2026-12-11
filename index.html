@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEAF LOOPER</title>
+<meta name="description" content="LEAF LOOPER - Prophet-5をWeb MIDIで操るジェネレーティブ・ルーパー。32分クオンタイズ、順走/逆走/ランダム。created by plantssystem">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 21C3 10 9 4 22 3c0 12-6 18-16 18z' fill='%23c6e24a'/%3E%3Cpath d='M3 21L16 8' stroke='%2307080e' stroke-width='1.3' fill='none'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LEAF LOOPER">
+<meta property="og:title" content="LEAF LOOPER">
+<meta property="og:description" content="Prophet-5をWeb MIDIで操るジェネレーティブ・ルーパー。32分クオンタイズ、順走/逆走/ランダム、天気で葉の色が変わる。created by plantssystem">
+<meta property="og:url" content="https://plantssystem.github.io/LeafLooper/">
+<meta property="og:image" content="https://plantssystem.github.io/LeafLooper/leaflooper-thumbnail.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@plantssystem89">
+<meta name="twitter:creator" content="@plantssystem89">
+<meta name="twitter:title" content="LEAF LOOPER">
+<meta name="twitter:description" content="Prophet-5をWeb MIDIで操るジェネレーティブ・ルーパー。32分クオンタイズ、順走/逆走/ランダム。">
+<meta name="twitter:image" content="https://plantssystem.github.io/LeafLooper/leaflooper-thumbnail.png">
+<meta name="twitter:image:alt" content="LEAF LOOPER: 葉の形をした音が円形の軌道を回るジェネレーティブMIDIルーパー">
+<style>
+@font-face{font-family:'HighDef';src:url(data:font/ttf;base64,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CP0sA9wICPxA/tpeCALU/CQIAQSwB9UcFP0wAQfECAfVHBQC0AjECAAC//7/LgU+BYYAFwAoAAABIRYdARQjIREhFh0BFCMhICcmNRE0NzYCBxUFEyUmJyY9ATQ3Nj8BEwLGAnAICP2oAlgICP2Q/uBoCPhI8rIBPAn+l3A4CIQurqIIBYYBB8QI+1ABB8QI5C4SBBCzXRT9KEIsdv5QhkG3LhL8jIwpNz3+VwAC//7/LgU+BYYAFwAoAAAAFxYVERQHBikBIj0BNDchESEiPQE0NyEbARcWFxYdARQHBgcFEyU1JgLGSPgIaP7g/ZAICAJY/agICAJwvgiiri6ECDhw/pcJATyyBYYUXbP78BIu5AjEBwEEsAjEBwH9WgGpPTcpjIz8Ei63QYYBsHYsQgAAACgB5gABAAAAAAAAAC4AAAABAAAAAAABAAgANQABAAAAAAACAAcALgABAAAAAAADABUANQABAAAAAAAEAAgANQABAAAAAAAFACoASgABAAAAAAAGAAcAdAABAAAAAAAKAD8AewADAAEEAwACAAwCmgADAAEEBQACABAAugADAAEEBgACAAwAygADAAEEBwACABAA1gADAAEECAACABAA5gADAAEECQAAAFwA9gADAAEECQABABABYAADAAEECQACAA4BUgADAAEECQADACoBYAADAAEECQAEABABYAADAAEECQAFAFQBigADAAEECQAGAA4B3gADAAEECQAKAH4B7AADAAEECgACAAwCmgADAAEECwACABACagADAAEEDAACAAwCmgADAAEEDgACAAwCuAADAAEEEAACAA4CegADAAEEEwACABICiAADAAEEFAACAAwCmgADAAEEFQACABACmgADAAEEFgACAAwCmgADAAEEGQACAA4CqgADAAEEGwACABACuAADAAEEHQACAAwCmgADAAEEHwACAAwCmgADAAEEJAACAA4CyAADAAEELQACAA4C1gADAAEICgACAAwCmgADAAEIFgACAAwCmgADAAEMCgACAAwCmgADAAEMDAACAAwCmqkgMjAxMyBKYXlkZSBHYXJyb3cgRm9udHMuIEFsbCBSaWdodHMgUmVzZXJ2ZWRSZWd1bGFySGlnaCBEZWY6VmVyc2lvbiAxLjAwVmVyc2lvbiAxLjAwIE1heSAzMCwgMjAxMywgaW5pdGlhbCByZWxlYXNlSGlnaERlZlRoaXMgZm9udCB3YXMgY3JlYXRlZCB1c2luZyBGb250Q3JlYXRvciA2LjAgZnJvbSBIaWdoLUxvZ2ljLmNvbQBvAGIAeQENAGUAagBuAOkAbgBvAHIAbQBhAGwAUwB0AGEAbgBkAGEAcgBkA5oDsQO9A78DvQO5A7oDrACpACAAMgAwADEAMwAgAEoAYQB5AGQAZQAgAEcAYQByAHIAbwB3ACAARgBvAG4AdABzAC4AIABBAGwAbAAgAFIAaQBnAGgAdABzACAAUgBlAHMAZQByAHYAZQBkAFIAZQBnAHUAbABhAHIASABpAGcAaAAgAEQAZQBmADoAVgBlAHIAcwBpAG8AbgAgADEALgAwADAAVgBlAHIAcwBpAG8AbgAgADEALgAwADAAIABNAGEAeQAgADMAMAAsACAAMgAwADEAMwAsACAAaQBuAGkAdABpAGEAbAAgAHIAZQBsAGUAYQBzAGUASABpAGcAaABEAGUAZgBUAGgAaQBzACAAZgBvAG4AdAAgAHcAYQBzACAAYwByAGUAYQB0AGUAZAAgAHUAcwBpAG4AZwAgAEYAbwBuAHQAQwByAGUAYQB0AG8AcgAgADYALgAwACAAZgByAG8AbQAgAEgAaQBnAGgALQBMAG8AZwBpAGMALgBjAG8AbQBOAG8AcgBtAGEAYQBsAGkATgBvAHIAbQBhAGwAZQBTAHQAYQBuAGQAYQBhAHIAZABOAG8AcgBtAGEAbABuAHkEHgQxBEsERwQ9BEsEOQBOAG8AcgBtAOEAbABuAGUATgBhAHYAYQBkAG4AbwBBAHIAcgB1AG4AdABhAAAAAgAAAAAAAP8nAJYAAAAAAAAAAAAAAAAAAAAAAAAAAABdAAEAAgADAAQABQAGAAcACAAJAAoACwAMAA0ADgAPABAAEQASABMAFAAVABYAFwAYABkAGgAbABwAHQAeAB8AIAAhACIAIwAkACUAJgAnACgAKQAqACsALAAtAC4ALwAwADEAMgAzADQANQA2ADcAOAA5ADoAOwA8AD0APgBAAEEAQgBEAEUARgBHAEgASQBKAEsATABNAE4ATwBQAFEAUgBTAFQAVQBWAFcAWABZAFoAWwBcAF0AXgBgAAAAAf//AAI=) format('truetype');font-display:block}
+:root{--g1:#1d3018;--bg:#07080e;--fg:#e8ecf4;--dim:#6f7a8c;--line:rgba(255,255,255,.1);--a:#ffb347;--b:#5aa9ff;--c:#5fd38d;--rec:#ff4d6d;
+  --o:min(calc(100vh - 150px),calc(100vw - 560px));--k:clamp(50px,9.5vh,70px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg)}
+body{background:radial-gradient(900px 600px at 50% 45%,var(--g1) 0%,#0a0d19 62%,#07080e 100%) fixed;
+  font:12px/1.5 'HighDef','Noto Sans JP','Hiragino Sans',system-ui,sans-serif;letter-spacing:.06em;
+  height:100vh;overflow:hidden;display:flex;flex-direction:column;position:relative}
+button{font:inherit;letter-spacing:.12em;color:var(--fg);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;transition:.15s}
+button:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
+button:active{transform:scale(.97)}
+select,input[type=number]{background:#0d1220;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:4px 7px;font:inherit;max-width:100%}
+input[type=number]{width:74px}
+header{flex:none;display:flex;align-items:center;gap:14px;padding:10px 20px}
+.logo{font-size:17px;letter-spacing:.32em}
+.logo span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+#wx{margin-left:auto;font-size:11px;color:var(--a);border:1px solid var(--line);border-radius:99px;padding:4px 12px;cursor:pointer;transition:color .4s}
+#leaves{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header,main{position:relative;z-index:1}
+#status{padding:4px 14px;border-radius:99px;border:1px solid var(--line);color:var(--dim);font-size:11px;transition:.2s}
+#status.rec{color:var(--rec);border-color:var(--rec);box-shadow:0 0 16px rgba(255,77,109,.35)}
+#status.play{color:var(--c);border-color:var(--c);box-shadow:0 0 16px rgba(95,211,141,.25)}
+#status.arm{color:var(--a);border-color:var(--a)}
+#msg{position:absolute;top:50px;left:0;right:0;text-align:center;color:var(--a);font-size:11px;pointer-events:none;z-index:4;text-shadow:0 0 8px #000}
+main{flex:1;min-height:0;display:grid;grid-template-columns:220px var(--o) 240px;gap:28px;justify-content:center;align-items:center;padding:0 20px 78px}
+.cap{font-size:10px;letter-spacing:.28em;color:var(--dim);margin:0 0 8px}
+.block{margin-bottom:16px}
+#pad{width:100%;display:block;touch-action:none;cursor:crosshair;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid var(--line)}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.chips button{padding:4px 10px;font-size:11px}
+.chips button.on{background:linear-gradient(90deg,var(--a),#ff7a59);color:#1a0e00;border-color:transparent}
+.hint{color:var(--dim);font-size:10px;margin-top:6px;line-height:1.5;letter-spacing:.03em}
+.two{display:flex;gap:6px}
+#stage{position:relative;width:var(--o);height:var(--o)}
+#orbit{width:100%;height:100%;display:block;cursor:pointer;touch-action:none}
+#center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+#cDir{font-size:calc(var(--o)*.052);letter-spacing:.16em;transition:color .3s}
+#cSub{color:var(--dim);font-size:10px;margin-top:6px;max-width:42%;line-height:1.4}
+#knobs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 8px}
+.knob{position:relative;user-select:none;touch-action:none;cursor:ns-resize;text-align:center}
+.knob svg{width:var(--k);height:var(--k);display:block;margin:0 auto}
+.knob .trk{stroke:rgba(255,255,255,.12);stroke-width:7;fill:none;stroke-linecap:round}
+.knob .val{stroke:var(--dim);stroke-width:7;fill:none;stroke-linecap:round}
+.knob .dot{fill:var(--dim)}
+.knob.mod .val{stroke:var(--a)}.knob.mod .dot{fill:#fff}
+.knob .kv{position:absolute;left:0;right:0;top:calc(var(--k)/2 - 8px);font-size:10px;pointer-events:none;font-variant-numeric:tabular-nums}
+.knob .kl{margin-top:1px;font-size:9px;letter-spacing:.14em;color:var(--dim)}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;align-items:center;padding:10px 16px;
+  background:linear-gradient(0deg,rgba(7,8,14,.96),rgba(7,8,14,.72));backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:5}
+#btnRec{transition:none;font-size:15px;letter-spacing:.2em;padding:10px 34px;color:#fff;background:linear-gradient(135deg,#ff4d6d,#c9184a);border:none;box-shadow:0 0 24px rgba(255,77,109,.35)}
+#btnRec.wait{background:linear-gradient(135deg,#ffb347,#ff7a59);color:#1a0e00;animation:pulse 1s infinite}
+#btnRec.live{background:#fff;color:#c9184a;animation:pulse .6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 40px rgba(255,255,255,.5)}}
+#bpmBox{display:flex;align-items:baseline;gap:6px;margin:0 4px}
+#bpm{width:84px;font-size:26px;background:transparent;border:none;color:var(--fg);text-align:right;padding:0;letter-spacing:.04em}
+#bpmBox small{color:var(--dim);letter-spacing:.2em;font-size:10px}
+#btnPlay.on{background:var(--c);color:#04200f;border-color:transparent}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);background:rgba(10,13,24,.97);backdrop-filter:blur(10px);border-left:1px solid var(--line);
+  transform:translateX(105%);transition:transform .25s;z-index:10;padding:18px 20px 36px;overflow:auto}
+#drawer.open{transform:none}
+#drawer h3{font-size:10px;letter-spacing:.3em;color:var(--dim);margin:20px 0 6px;font-weight:400}
+.r{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+.r>span{flex:0 0 118px;color:var(--dim);font-size:11px}
+.r label{display:inline-flex;gap:6px;align-items:center;margin-right:10px}
+#splash{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#07080e;text-align:center;animation:fade 1.6s .9s forwards;pointer-events:none}
+#splash b{display:block;font-weight:400;font-size:26px;letter-spacing:.4em;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+#splash small{display:block;margin-top:10px;color:var(--dim);letter-spacing:.3em;font-size:11px}
+@keyframes fade{to{opacity:0;visibility:hidden}}
+@media(max-width:960px){
+  :root{--o:min(92vw,520px)}
+  body{height:auto;min-height:100vh;overflow:auto;padding-bottom:80px}
+  main{grid-template-columns:1fr;gap:20px;padding-bottom:20px}
+  #stage{margin:0 auto}
+  #left,#right{max-width:420px;margin:0 auto;width:100%}
+}
+</style>
+</head>
+<body>
+<canvas id="leaves"></canvas>
+<div id="splash"><div><b>LEAF LOOPER</b><small>created by plantssystem</small></div></div>
+<header>
+  <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:-4px;margin-right:8px"><path d="M3 21C3 10 9 4 22 3c0 12-6 18-16 18z" fill="var(--a)"/><path d="M3 21L16 8" stroke="#07080e" stroke-width="1.3" fill="none"/></svg>LEAF<span>LOOPER</span></div>
+  <div id="wx" title="クリックで天気を切替">SUNNY</div>
+  <div id="status">待機</div>
+  <button id="gear">SETUP</button>
+</header>
+<div id="msg"></div>
+
+<main>
+  <aside id="left">
+    <div class="block">
+      <div class="cap">DIRECTION</div>
+      <canvas id="pad" width="240" height="214"></canvas>
+      <div class="chips" id="chips">
+        <button data-mode="fwd">FWD</button><button data-mode="rev">REV</button><button data-mode="rnd">RND</button><button data-mode="pp">PING</button><button data-mode="gen">GEN</button>
+      </div>
+      <div class="hint">点をドラッグ:角に寄せるほどその動きに</div>
+    </div>
+    <div class="block">
+      <div class="cap">MUTATE</div>
+      <div class="two"><button id="btnMutate">MUTATE</button><button id="btnUndo">UNDO</button></div>
+      <div class="hint">音の一部をスケール内で書き換え</div>
+    </div>
+  </aside>
+
+  <section id="stage">
+    <canvas id="orbit"></canvas>
+    <div id="center"><div id="cDir">READY</div><div id="cSub"></div></div>
+  </section>
+
+  <aside id="right">
+    <div class="cap">PERFORM</div>
+    <div id="knobs"></div>
+  </aside>
+</main>
+
+<div id="bar">
+  <button id="btnRec">REC</button>
+  <button id="btnPlay">PLAY</button>
+  <button id="btnStop">STOP</button>
+  <div id="bpmBox"><input type="number" id="bpm" min="30" max="300" value="120"><small>BPM</small></div>
+  <input type="range" id="bpmR" min="30" max="300" value="120" style="width:120px;accent-color:#ffb347">
+  <button id="btnTap">TAP</button>
+  <button id="btnClear">CLEAR</button>
+</div>
+
+<aside id="drawer">
+  <div class="r"><button id="closeDrawer">CLOSE</button></div>
+  <h3>MIDI PORTS</h3>
+  <div class="r"><span>入力 (Prophet-5 OUT)</span><select id="inSel"></select></div>
+  <div class="r"><span>出力 (Prophet-5 IN)</span><select id="outSel"></select></div>
+  <div class="r"><span>入力ch / 出力ch</span><select data-s="inCh" data-t="n"><option value="-1">OMNI</option></select><select data-s="outCh" data-t="n"></select></div>
+  <div class="r"><button id="btnRefresh">ポート再読込</button><button id="btnPanic">PANIC</button></div>
+  <h3>CLOCK</h3>
+  <div class="r"><span>クロック</span><select data-s="clockSrc"><option value="internal">内部(BPM)</option><option value="external">外部(MIDIクロック受信)</option></select><small id="extBpm"></small></div>
+  <div class="r"><label><input type="checkbox" data-s="clockOut"> クロック/Start/Stopを出力へ</label></div>
+  <div class="r"><label><input type="checkbox" data-s="thru"> 入力をそのまま出力へスルー</label></div>
+  <h3>RECORD</h3>
+  <div class="r"><span>録音の長さ</span><select data-s="recBars" data-t="n"><option value="0">手動(LOOPで確定)</option><option value="1">1小節</option><option value="2" selected>2小節</option><option value="4">4小節</option><option value="8">8小節</option><option value="16">16小節</option></select></div>
+  <div class="r"><span>録音開始</span><select data-s="startMode"><option value="first">最初の音で開始</option><option value="bar">次の小節頭で開始</option></select></div>
+  <div class="r"><label><input type="checkbox" data-s="overdub"> オーバーダブ</label><label><input type="checkbox" data-s="metro"> メトロノーム</label></div>
+  <div class="r"><label><input type="checkbox" data-s="pedal"> ペダル(CC64)で REC / LOOP / 消去</label></div>
+  <h3>OUTPUT</h3>
+  <div class="r"><span>ベロシティ</span><select data-s="velMode"><option value="keep">録音値を使う</option><option value="fixed">固定</option></select><input type="number" data-s="velFixed" data-t="n" min="1" max="127" value="100"></div>
+  <div class="r"><span>スケール固定</span><select data-s="root" data-t="n" id="rootSel"></select><select data-s="scale" id="scaleSel"></select></div>
+  <div class="r"><span>最大同時発音数</span><select data-s="maxVoices" data-t="n"><option value="0">無制限</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5 (Prophet-5)</option></select></div>
+  <div class="r"><span>GEN切替間隔(CYCLE)</span><input type="number" data-s="every" data-t="n" min="1" max="16" value="1"></div>
+  <h3>WEATHER</h3>
+  <div class="r"><span>葉の色(天気)</span><select data-s="wxMode"><option value="auto">AUTO(現在地の天気)</option><option value="sunny">SUNNY 晴れ</option><option value="cloudy">CLOUDY 曇り</option><option value="rain">RAIN 雨</option><option value="snow">SNOW 雪</option><option value="storm">STORM 雷雨</option><option value="fog">FOG 霧</option><option value="night">NIGHT 夜</option></select></div>
+  <div class="r"><label><input type="checkbox" data-s="wxSound" checked> 天気を音に反映する(SOUND)</label></div>
+  <div class="hint">晴れ=明るく短く・時々1オクターブ上 / 曇り=やわらかくレガート / 雨=音が間引かれ「雨だれ」のエコー / 雪=小さく長く・高い粒のエコー / 雷雨=強弱が荒れて低い音が混ざる / 霧=こもって長く漂う / 夜=暗く遅れ気味でスウィング。風が強いとタイミングが揺れます(AUTO時)。内蔵音源は音の明るさと残響も変わります。</div>
+  <div class="hint">AUTOは位置情報(拒否時は長野県上田市)の天気をOpen-Meteoから取得。ヘッダーの天気表示をクリックでも切替できます。</div>
+  <h3>INTERNAL SYNTH</h3>
+  <div class="r"><label><input type="checkbox" data-s="intSynth" checked> 内蔵音源を鳴らす</label></div>
+  <div class="r"><span>音色</span><select data-s="synthTone"><option value="sine" selected>1 SINE (サイン波)</option><option value="saw">2 SAW PAD (ソー・パッド)</option><option value="pluck">3 PLUCK (撥弦風)</option></select></div>
+  <div class="r"><span>音量</span><input type="range" data-s="synthVol" data-t="n" min="0" max="100" value="70" style="flex:1;accent-color:var(--a)"></div>
+  <div class="hint">Prophet-5が出力に自動検出されたときは、二重に鳴らないよう内蔵音源をOFFにします。</div>
+  <h3>CC / PROGRAM</h3>
+  <div class="r"><label><input type="checkbox" data-s="ccOn"> CYCLEごとにCCをランダム送信</label></div>
+  <div class="r"><span>CC番号 / 範囲</span><input type="number" data-s="ccNum" data-t="n" min="0" max="127" value="1"><input type="number" data-s="ccMin" data-t="n" min="0" max="127" value="0"><input type="number" data-s="ccMax" data-t="n" min="0" max="127" value="127"></div>
+  <div class="r"><span>プログラムチェンジ</span><input type="number" data-s="pcNum" data-t="n" min="0" max="127" value="0"><button id="btnPc">送信</button></div>
+  <h3>PATTERN</h3>
+  <div class="r"><button id="btnMid">ループを .mid</button><button id="btnMidPass">今のパスを .mid</button></div>
+  <div class="r"><button id="btnJson">JSON保存</button><button id="btnLoad">JSON読込</button><input type="file" id="loadFile" accept=".json,application/json" hidden></div>
+  <div class="hint">Chrome / Edge で https か localhost から開いてください。</div>
+  <h3>SHORTCUTS</h3>
+  <div class="hint">円の音: クリック=ミュート / Shift+クリック=削除<br>ノブ: ドラッグ / ダブルクリックでリセット<br>鍵盤: A W S E D F T G Y H U J K ・ Z X=オクターブ<br>Space=再生/停止 ・ R=REC/LOOP ・ M=MUTATE ・ 1-5=方向<br>created by plantssystem</div>
+</aside>
+
+<script>
+
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const mod=(a,b)=>((a%b)+b)%b;
+const randInt=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+/* ---------- セットアップ ---------- */
+(function(){
+  const inCh=document.querySelector('[data-s=inCh]'),outCh=document.querySelector('[data-s=outCh]');
+  for(let i=0;i<16;i++){
+    inCh.insertAdjacentHTML('beforeend',`<option value="${i}">${i+1}</option>`);
+    outCh.insertAdjacentHTML('beforeend',`<option value="${i}">${i+1}</option>`);
+  }
+  const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  $('rootSel').innerHTML=names.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+  const sc={chromatic:'OFF(クロマチック)',major:'メジャー',minor:'ナチュラルマイナー',dorian:'ドリアン',phrygian:'フリジアン',lydian:'リディアン',mixolydian:'ミクソリディアン',harmmin:'ハーモニックマイナー',pentmaj:'ペンタ・メジャー',pentmin:'ペンタ・マイナー',whole:'ホールトーン'};
+  $('scaleSel').innerHTML=Object.entries(sc).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+})();
+const S={bpm:120,dirMode:'gen',transpose:0,octProb:0,prob:100,gate:90,velScale:100,humVel:0,humTime:0,swing:0,wF:50,wR:30,wX:20};
+document.querySelectorAll('[data-s]').forEach(el=>{
+  const k=el.dataset.s;
+  const read=()=>el.type==='checkbox'?el.checked:(el.dataset.t==='n'?Number(el.value):el.value);
+  S[k]=read();
+  const upd=()=>{
+    S[k]=read();
+    if(k==='clockSrc')onClockSrc();
+    if(el.tagName==='SELECT')el.blur();
+  };
+  el.addEventListener('input',upd);el.addEventListener('change',upd);
+});
+
+/* ---------- 定数・状態 ---------- */
+const TPQ=24,TPS=3,TPB=96;          // 1拍=24tick / 32分=3tick / 1小節(4/4)=96tick
+const LOOK=50;                       // 先読み(ms)
+const SCALES={chromatic:[0,1,2,3,4,5,6,7,8,9,10,11],major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],dorian:[0,2,3,5,7,9,10],
+  phrygian:[0,1,3,5,7,8,10],lydian:[0,2,4,6,7,9,11],mixolydian:[0,2,4,5,7,9,10],harmmin:[0,2,3,5,7,8,11],
+  pentmaj:[0,2,4,7,9],pentmin:[0,3,5,7,10],whole:[0,2,4,6,8,10]};
+
+let midi=null,inPort=null,outPort=null;
+let tick=0,nextTime=0,transportOn=false;
+let extActive=false,extLastTime=0,extTickDur=60000/(120*TPQ);
+let state='idle';                    // idle | armed | recording | looping
+let loopPlaying=false,needBuild=false;
+let recStartTick=0,recEndTick=null;
+let loopStartTick=0,loopTicks=0,loopSteps=0;
+let pattern=[],playSteps=[],viewEvents=[];
+let passIndex=-1,curDir='fwd';
+const held=new Map();
+let noteIdSeq=1,q=[],sounding=[];
+let msgTimer=null;
+
+const tickDur=()=>60000/(S.bpm*TPQ);
+const curDur=()=>S.clockSrc==='internal'?tickDur():extTickDur;
+const nextTickTime=()=>S.clockSrc==='internal'?nextTime:extLastTime+extTickDur;
+const posFloat=t=>tick-(nextTickTime()-t)/curDur();
+const isRunning=()=>S.clockSrc==='internal'?transportOn:extActive;
+
+function setMsg(s,ms=4000){
+  $('msg').textContent=s; clearTimeout(msgTimer);
+  if(s)msgTimer=setTimeout(()=>{$('msg').textContent='';},ms);
+}
+
+/* ---------- MIDI出力キュー ---------- */
+function sendBytes(b,t){ if(!outPort)return; try{ t===undefined?outPort.send(b):outPort.send(b,t);}catch(e){} }
+function qpush(t,p,m){ q.push(Object.assign({t,p},m)); }
+function flush(h){
+  if(!q.length)return;
+  q.sort((a,b)=>a.t-b.t||a.p-b.p);
+  let i=0; while(i<q.length&&q[i].t<=h)i++;
+  const due=q.splice(0,i);
+  for(const m of due)dispatch(m);
+}
+
+/* ---------- 内蔵シンセ(Web Audio) ---------- */
+let master=null;const sv=new Map();
+let lpf=null,wetG=null;
+function makeIR(sec){
+  const sr=actx.sampleRate,len=Math.floor(sr*sec),b=actx.createBuffer(2,len,sr);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/len,2.6);}
+  return b;
+}
+function applySynthWx(){
+  if(!master||!lpf)return;
+  const m=S.wxSound?WXSND[wxKind]:null,now=actx.currentTime;
+  lpf.frequency.setTargetAtTime(m?m.cut:18000,now,0.3);
+  wetG.gain.setTargetAtTime(m?m.wet:0.12,now,0.3);
+}
+function synthInit(){
+  ensureAudio();
+  if(!actx||master)return;
+  master=actx.createGain();
+  lpf=actx.createBiquadFilter();lpf.type='lowpass';lpf.frequency.value=18000;lpf.Q.value=0.5;
+  const dry=actx.createGain(),conv=actx.createConvolver(),comp=actx.createDynamicsCompressor();
+  wetG=actx.createGain();wetG.gain.value=0.12;
+  try{conv.buffer=makeIR(2.4);}catch(e){}
+  master.connect(lpf);lpf.connect(dry);dry.connect(comp);
+  lpf.connect(conv);conv.connect(wetG);wetG.connect(comp);
+  comp.connect(actx.destination);
+  applySynthWx();
+}
+function synthOn(id,n,v,t){
+  synthInit();if(!master)return;
+  if(sv.has(id))synthOff(id,t);
+  while(sv.size>=24){const k=sv.keys().next().value;synthKill(k);}
+  const at=actx.currentTime+Math.max(0,(t-performance.now())/1000);
+  const f=440*Math.pow(2,(n-69)/12),vel=Math.max(0.05,v/127);
+  master.gain.value=S.synthVol/100*0.55;
+  const out=actx.createGain();out.gain.setValueAtTime(0.0001,at);
+  const oscs=[];let rel=0.25;
+  const mk=(type,fr,det)=>{const o=actx.createOscillator();o.type=type;o.frequency.setValueAtTime(fr,at);if(det)o.detune.value=det;oscs.push(o);return o;};
+  if(S.synthTone==='saw'){            // SAW PAD: 2本のデチューンSaw + ローパス
+    const lp=actx.createBiquadFilter();lp.type='lowpass';lp.Q.value=1.2;
+    lp.frequency.setValueAtTime(500+vel*1800,at);
+    mk('sawtooth',f,-7).connect(lp);mk('sawtooth',f,7).connect(lp);lp.connect(out);
+    out.gain.linearRampToValueAtTime(vel*0.22,at+0.04);rel=0.45;
+  }else if(S.synthTone==='pluck'){    // PLUCK: 矩形波+フィルターが閉じていく撥弦風
+    const lp=actx.createBiquadFilter();lp.type='lowpass';lp.Q.value=4;
+    lp.frequency.setValueAtTime(900+vel*4200,at);lp.frequency.exponentialRampToValueAtTime(300,at+0.35);
+    mk('square',f,0).connect(lp);mk('triangle',f*2,0).connect(lp);lp.connect(out);
+    out.gain.linearRampToValueAtTime(vel*0.3,at+0.004);
+    out.gain.setTargetAtTime(vel*0.05,at+0.01,0.18);rel=0.12;
+  }else{                              // SINE(デフォルト)
+    mk('sine',f,0).connect(out);
+    out.gain.linearRampToValueAtTime(vel*0.4,at+0.012);rel=1.8;
+  }
+  out.connect(master);
+  oscs.forEach(o=>{o.start(at);});
+  sv.set(id,{out,oscs,rel});
+}
+function synthOff(id,t){
+  const vc=sv.get(id);if(!vc)return;sv.delete(id);
+  const at=actx.currentTime+Math.max(0,(t-performance.now())/1000);
+  vc.out.gain.setTargetAtTime(0,at,vc.rel/3);
+  vc.oscs.forEach(o=>{try{o.stop(at+vc.rel*1.6+0.2);}catch(e){}});
+  setTimeout(()=>{try{vc.out.disconnect();}catch(e){}},(at-actx.currentTime+vc.rel*1.6+0.5)*1000);
+}
+function synthKill(id){
+  const vc=sv.get(id);if(!vc)return;sv.delete(id);
+  try{vc.oscs.forEach(o=>o.stop());vc.out.disconnect();}catch(e){}
+}
+function synthAllOff(){for(const k of [...sv.keys()])synthOff(k,performance.now());}
+document.addEventListener('pointerdown',()=>{ensureAudio();},{once:true});
+
+function dispatch(m){
+  const oc=S.outCh;
+  if(m.kind==='on'){
+    const idx=sounding.findIndex(s=>s.n===m.n);
+    if(idx>=0){sendBytes([0x80|oc,m.n,0],m.t);synthOff(sounding[idx].id,m.t);sounding.splice(idx,1);}
+    while(S.maxVoices>0&&sounding.length>=S.maxVoices){const o=sounding.shift();sendBytes([0x80|oc,o.n,0],m.t);synthOff(o.id,m.t);}
+    sounding.push({n:m.n,id:m.id});
+    sendBytes([0x90|oc,m.n,m.v],m.t);
+    if(S.intSynth)synthOn(m.id,m.n,m.v,m.t);
+  }else if(m.kind==='off'){
+    const idx=sounding.findIndex(s=>s.id===m.id);
+    if(idx>=0){sounding.splice(idx,1);sendBytes([0x80|oc,m.n,0],m.t);}
+    synthOff(m.id,m.t);
+  }else sendBytes(m.b,m.t);
+}
+function releaseAll(){
+  q=q.filter(m=>m.kind==='raw'&&m.b[0]>=0xF8);   // クロック類以外は破棄
+  for(const s of sounding)sendBytes([0x80|S.outCh,s.n,0]);
+  sounding=[];synthAllOff();
+}
+function panic(){
+  q=[]; releaseAll();
+  sendBytes([0xB0|S.outCh,123,0]);sendBytes([0xB0|S.outCh,120,0]);
+  for(let n=0;n<128;n++)sendBytes([0x80|S.outCh,n,0]);
+  setMsg('PANIC: 全ノートオフを送信しました');
+}
+
+/* ---------- メトロノーム ---------- */
+let actx=null;
+function ensureAudio(){
+  try{ if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended')actx.resume(); }catch(e){}
+}
+function click(t,acc){
+  if(!actx)return;
+  const at=actx.currentTime+Math.max(0,t-performance.now())/1000;
+  const o=actx.createOscillator(),g=actx.createGain();
+  o.frequency.value=acc?1600:1000;
+  g.gain.setValueAtTime(0.0001,at);g.gain.exponentialRampToValueAtTime(0.2,at+0.002);g.gain.exponentialRampToValueAtTime(0.0001,at+0.04);
+  o.connect(g);g.connect(actx.destination);o.start(at);o.stop(at+0.06);
+}
+
+/* ---------- スケール ---------- */
+function snap(n){
+  if(S.scale==='chromatic')return n;
+  const set=SCALES[S.scale]||SCALES.chromatic;
+  for(let d=0;d<7;d++)for(const s of [-d,d]){const m=n+s; if(set.includes(mod(m-S.root,12)))return m;}
+  return n;
+}
+
+/* ---------- クロック ---------- */
+function startClock(t0){
+  if(S.clockSrc!=='internal')return;
+  tick=0;nextTime=t0;transportOn=true;
+  if(S.clockOut)qpush(t0,1,{kind:'raw',b:[0xFA]});
+}
+function stopClock(){
+  if(S.clockSrc==='internal'&&transportOn&&S.clockOut)sendBytes([0xFC]);
+  transportOn=false;
+}
+function onClockSrc(){
+  doStopAll(true);
+  extActive=false;
+  setMsg(S.clockSrc==='external'?'外部クロック待ち(MIDIクロックを受信すると動き出します)':'内部クロック');
+}
+
+/* ---------- 1tick処理 ---------- */
+function processTick(k,t){
+  if(S.clockOut)qpush(t,1,{kind:'raw',b:[0xF8]});
+  if(S.metro&&k%TPQ===0)click(t,k%TPB===0);
+  if(state==='armed'&&S.startMode==='bar'&&k%TPB===0)startRecording(k);
+  if(state==='recording'&&recEndTick!==null&&k>=recEndTick)finalizeRec();
+  if(state==='looping'&&loopPlaying&&loopTicks>0&&k>=loopStartTick){
+    const lp=(k-loopStartTick)%loopTicks;
+    if(lp%TPS===0){
+      const st=lp/TPS;
+      if(st===0||needBuild)beginPass(t);
+      const arr=playSteps[st];
+      if(arr)for(const e of arr)emit(e,t);
+    }
+  }
+}
+
+/* ---------- パス(周)の生成 ---------- */
+function weighted(){
+  const w=[['fwd',S.wF],['rev',S.wR],['rnd',S.wX]];
+  const sum=w.reduce((a,b)=>a+b[1],0);
+  if(sum<=0)return 'fwd';
+  let r=Math.random()*sum;
+  for(const [d,x] of w){ if((r-=x)<0)return d; }
+  return 'fwd';
+}
+function chooseDir(){
+  const m=S.dirMode;
+  if(m==='fwd'||m==='rev'||m==='rnd')curDir=m;
+  else if(m==='pp')curDir=(passIndex%2===0)?'fwd':'rev';
+  else{ // gen
+    if(passIndex===0)curDir='fwd';
+    else if(passIndex%Math.max(1,S.every)===0)curDir=weighted();
+  }
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildPlay(dir){
+  const evs=pattern.map(e=>Object.assign({},e,{src:e}));
+  if(dir==='rev'){
+    evs.forEach(e=>{e.s=loopSteps-e.s-e.l;});
+  }else if(dir==='rnd'){
+    const pool=shuffle(pattern.map(e=>({n:e.n,v:e.v})));
+    evs.forEach((e,i)=>{e.n=pool[i].n;e.v=pool[i].v;});
+  }
+  playSteps=Array.from({length:loopSteps},()=>[]);
+  const seen=new Set();
+  viewEvents=[];
+  evs.forEach(e=>{
+    if(e.s<0||e.s>=loopSteps)return;
+    const key=e.s+':'+e.n; if(seen.has(key))return; seen.add(key);
+    playSteps[e.s].push(e);viewEvents.push(e);
+  });
+}
+function beginPass(t){
+  needBuild=false;passIndex++;
+  chooseDir();buildPlay(curDir);
+  if(S.ccOn){
+    const lo=Math.min(S.ccMin,S.ccMax),hi=Math.max(S.ccMin,S.ccMax);
+    qpush(t,1,{kind:'raw',b:[0xB0|S.outCh,S.ccNum,randInt(lo,hi)]});
+  }
+}
+
+/* ---------- ノート出力 ---------- */
+function emit(e,t){
+  if(e.src&&e.src.m)return;
+  const m=S.wxSound?WXSND[wxKind]:null;
+  const wind=(m&&S.wxMode==='auto')?Math.min(18,wxWind*1.5):0;
+  const prob=S.prob*(m?m.prob:1);
+  if(prob<100&&Math.random()*100>=prob)return;
+  let n=e.n+S.transpose;
+  if(S.octProb>0&&Math.random()*100<S.octProb)n+=Math.random()<.5?-12:12;
+  else if(m){const r=Math.random();if(r<m.up)n+=12;else if(r<m.up+m.down)n-=12;}
+  n=clamp(snap(n),0,127);
+  let v=S.velMode==='fixed'?S.velFixed:e.v;
+  const hv=S.humVel+(m?m.hv:0);
+  v=v*S.velScale/100*(m?m.vel:1)+(hv>0?(Math.random()*2-1)*hv:0);
+  v=clamp(Math.round(v),1,127);
+  const sw=S.swing+(m?m.swing:0);
+  let off=0;
+  if(sw>0&&e.s%4===2)off+=sw/100*curDur()*6;
+  const loose=S.humTime+(m?m.loose:0)+wind;
+  if(loose>0)off+=Math.random()*loose;
+  const dur=Math.max(12,e.l*TPS*curDur()*S.gate*(m?m.gate:1)/100);
+  const id=noteIdSeq++;
+  qpush(t+off,2,{kind:'on',n,v,id});
+  qpush(t+off+dur,0,{kind:'off',n,id});
+  if(m&&m.echo&&Math.random()<m.echo){      // 雨だれ/雪の粒: 8分音符ぶん遅れた小さな反復
+    const id2=noteIdSeq++,te=t+off+12*curDur();
+    const n2=clamp(wxKind==='snow'?n+12:n,0,127);
+    qpush(te,2,{kind:'on',n:n2,v:Math.max(1,Math.round(v*0.38)),id:id2});
+    qpush(te+Math.max(40,dur*0.35),0,{kind:'off',n:n2,id:id2});
+  }
+}
+
+/* ---------- 録音 ---------- */
+function startRecording(startTick){
+  recStartTick=startTick;
+  recEndTick=S.recBars>0?startTick+S.recBars*TPB:null;
+  pattern=[];held.clear();state='recording';loopPlaying=false;playSteps=[];viewEvents=[];
+}
+function pushNote(s,l,n,v){
+  const i=pattern.findIndex(e=>e.s===s&&e.n===n);
+  const item={s,l:Math.max(1,l),n,v};
+  if(i>=0)pattern[i]=item;else pattern.push(item);
+}
+function recNoteOn(n,v,t){
+  if(state==='armed'&&S.startMode==='first'){
+    if(isRunning())startRecording(Math.round(posFloat(t)/TPS)*TPS);
+    else if(S.clockSrc==='internal'){startClock(t);startRecording(0);}
+    else{setMsg('外部クロックが来ていません');return;}
+  }
+  if(state==='recording'){
+    const rel=Math.max(0,Math.round((posFloat(t)-recStartTick)/TPS));
+    const max=recEndTick!==null?(recEndTick-recStartTick)/TPS:Infinity;
+    if(rel>=max)return;
+    held.set(n,{s:rel,v});
+  }else if(state==='looping'&&loopPlaying&&S.overdub&&loopSteps>0){
+    const abs=Math.round((posFloat(t)-loopStartTick)/TPS);
+    held.set(n,{s:mod(abs,loopSteps),abs,v});
+  }
+}
+function recNoteOff(n,t){
+  const h=held.get(n); if(!h)return; held.delete(n);
+  if(state==='recording'){
+    const end=Math.round((posFloat(t)-recStartTick)/TPS);
+    pushNote(h.s,end-h.s,n,h.v);
+  }else if(state==='looping'){
+    const end=Math.round((posFloat(t)-loopStartTick)/TPS);
+    const l=Math.min(Math.max(1,end-h.abs),loopSteps-h.s);
+    pushNote(h.s,l,n,h.v);
+  }
+}
+function requestLoopEnd(){
+  if(state!=='recording')return;
+  const el=posFloat(performance.now())-recStartTick;
+  const beats=Math.max(1,Math.ceil(el/TPQ-0.1));
+  const cand=recStartTick+beats*TPQ;
+  if(recEndTick===null||cand<recEndTick)recEndTick=cand;
+}
+function finalizeRec(){
+  const total=Math.max(1,Math.round((recEndTick-recStartTick)/TPS));
+  for(const [n,h] of held)if(h.s<total)pushNote(h.s,total-h.s,n,h.v);
+  held.clear();
+  pattern=pattern.filter(e=>e.s<total);
+  pattern.forEach(e=>{if(e.s+e.l>total)e.l=total-e.s;});
+  if(!pattern.length){
+    state='idle';loopPlaying=false;stopClock();setMsg('音が録れていないため、録音を破棄しました');return;
+  }
+  loopSteps=total;loopTicks=total*TPS;loopStartTick=recStartTick;
+  state='looping';loopPlaying=true;passIndex=-1;curDir='fwd';needBuild=true;
+}
+
+/* ---------- 操作 ---------- */
+function doRec(){
+  ensureAudio();
+  if(state==='recording'){requestLoopEnd();return;}
+  if(state==='armed'){state='idle';if(transportOn)doStopAll(true);setMsg('録音待機を解除しました');return;}
+  releaseAll();pattern=[];playSteps=[];viewEvents=[];held.clear();loopPlaying=false;state='armed';
+  if(S.startMode==='bar'&&S.clockSrc==='internal'&&!transportOn)startClock(performance.now()+30);
+  setMsg(S.startMode==='bar'?'次の小節頭から録音します':'最初の音で録音を開始します');
+}
+function doPlay(){
+  ensureAudio();
+  if(state==='recording'||state==='armed')return;
+  if(!pattern.length||loopSteps<=0){setMsg('再生するパターンがありません。先にRECしてください');return;}
+  releaseAll();
+  if(S.clockSrc==='internal'&&!transportOn)startClock(performance.now()+20);
+  state='looping';loopPlaying=true;passIndex=-1;needBuild=true;loopStartTick=tick;
+}
+function doStopAll(silent){
+  releaseAll();
+  loopPlaying=false;
+  if(state==='recording'||state==='armed'){state='idle';pattern=[];playSteps=[];viewEvents=[];held.clear();}
+  stopClock();
+  if(!pattern.length)state='idle';
+}
+function doClear(){
+  doStopAll();pattern=[];playSteps=[];viewEvents=[];loopSteps=0;loopTicks=0;state='idle';
+}
+function pedalPress(){ if(state==='armed')return; doRec(); }
+
+/* ---------- 入力ハンドラ ---------- */
+function handleNoteOn(n,v,t,virtual){
+  if(S.thru||virtual){sendBytes([0x90|S.outCh,n,v]);if(S.intSynth)synthOn('k'+n,n,v,performance.now());}
+  recNoteOn(n,v,t);
+}
+function handleNoteOff(n,t,virtual){
+  if(S.thru||virtual){sendBytes([0x80|S.outCh,n,0]);synthOff('k'+n,performance.now());}
+  recNoteOff(n,t);
+}
+let pedalDown=false;
+function onMidiMessage(ev){
+  const d=ev.data,st=d[0],t=ev.timeStamp||performance.now();
+  if(st>=0xF8){
+    if(S.clockSrc!=='external')return;
+    if(st===0xF8){
+      if(extActive){const dt=t-extLastTime;if(dt>0&&dt<200)extTickDur=extTickDur*0.9+dt*0.1;}
+      extActive=true;extLastTime=t;
+      processTick(tick,t);tick++;
+    }else if(st===0xFA){
+      tick=0;extActive=true;extLastTime=t;
+      if(state==='looping'){loopStartTick=0;loopPlaying=true;passIndex=-1;needBuild=true;}
+      if(S.clockOut)sendBytes([0xFA]);
+    }else if(st===0xFB){
+      if(state==='looping')loopPlaying=true;
+      if(S.clockOut)sendBytes([0xFB]);
+    }else if(st===0xFC){
+      releaseAll();loopPlaying=false;
+      if(S.clockOut)sendBytes([0xFC]);
+    }
+    return;
+  }
+  if(st>=0xF0)return;
+  const type=st&0xF0,ch=st&0x0F;
+  if(S.inCh>=0&&ch!==S.inCh)return;
+  if(type===0x90&&d[2]>0)handleNoteOn(d[1],d[2],t,false);
+  else if(type===0x80||(type===0x90&&d[2]===0))handleNoteOff(d[1],t,false);
+  else if(type===0xB0&&d[1]===64&&S.pedal){
+    const down=d[2]>=64;
+    if(down&&!pedalDown)pedalPress();
+    pedalDown=down;
+  }else if(S.thru){
+    const out=Array.from(d);out[0]=(out[0]&0xF0)|S.outCh;sendBytes(out);
+  }
+}
+
+/* ---------- MIDIポート ---------- */
+async function initMidi(){
+  if(!navigator.requestMIDIAccess){setMsg('このブラウザはWeb MIDIに対応していません(Chrome / Edge を使ってください)',12000);return;}
+  try{midi=await navigator.requestMIDIAccess({sysex:false});}
+  catch(e){setMsg('MIDIアクセスが許可されませんでした: '+e.message,12000);return;}
+  midi.onstatechange=refreshPorts;refreshPorts();
+}
+function fillSelect(sel,ports,prevId){
+  const arr=[...ports.values()];
+  sel.innerHTML='<option value="">(なし)</option>'+arr.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+  let pick=arr.find(p=>p.id===prevId);
+  if(!pick)pick=arr.find(p=>/prophet/i.test(p.name));
+  if(!pick&&arr.length)pick=arr[0];
+  sel.value=pick?pick.id:'';
+}
+function refreshPorts(){
+  if(!midi)return;
+  fillSelect($('inSel'),midi.inputs,inPort&&inPort.id);
+  fillSelect($('outSel'),midi.outputs,outPort&&outPort.id);
+  bindPorts();
+}
+function bindPorts(){
+  if(inPort)inPort.onmidimessage=null;
+  inPort=midi&&$('inSel').value?midi.inputs.get($('inSel').value):null;
+  if(inPort)inPort.onmidimessage=onMidiMessage;
+  outPort=midi&&$('outSel').value?midi.outputs.get($('outSel').value):null;
+  if(!synthAuto&&outPort){
+    synthAuto=true;
+    if(/prophet/i.test(outPort.name)){const el=document.querySelector('[data-s=intSynth]');if(el){el.checked=false;S.intSynth=false;}}
+  }
+}
+let synthAuto=false;
+$('inSel').addEventListener('change',bindPorts);
+$('outSel').addEventListener('change',bindPorts);
+$('btnRefresh').onclick=refreshPorts;
+$('btnPanic').onclick=panic;
+
+/* ---------- ボタン ---------- */
+$('btnRec').onclick=doRec;
+$('btnPlay').onclick=doPlay;
+$('btnStop').onclick=()=>doStopAll();
+$('btnClear').onclick=doClear;
+$('btnPc').onclick=()=>sendBytes([0xC0|S.outCh,clamp(S.pcNum|0,0,127)]);
+
+function setBpm(v){
+  v=clamp(Math.round(Number(v)||120),30,300);S.bpm=v;$('bpm').value=v;$('bpmR').value=v;
+}
+$('bpm').addEventListener('change',()=>setBpm($('bpm').value));
+$('bpmR').addEventListener('input',()=>setBpm($('bpmR').value));
+let taps=[];
+$('btnTap').onclick=()=>{
+  const now=performance.now();
+  if(taps.length&&now-taps[taps.length-1]>2000)taps=[];
+  taps.push(now);if(taps.length>5)taps.shift();
+  if(taps.length>=2){const iv=(taps[taps.length-1]-taps[0])/(taps.length-1);setBpm(60000/iv);}
+};
+
+/* ---------- 書き出し / 保存 ---------- */
+function download(name,blob){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+function vlq(v){const b=[v&0x7f];while((v>>=7)>0)b.unshift((v&0x7f)|0x80);return b;}
+function exportMid(events,name){
+  if(!events.length||loopSteps<=0){setMsg('書き出すパターンがありません');return;}
+  const PPQ=480,ST=PPQ/8,ev=[];
+  events.forEach(e=>{ev.push({t:e.s*ST,o:1,n:e.n,v:e.v});ev.push({t:(e.s+e.l)*ST,o:0,n:e.n,v:0});});
+  ev.sort((a,b)=>a.t-b.t||a.o-b.o);
+  const tr=[],mp=Math.round(60000000/S.bpm);
+  tr.push(0,0xFF,0x51,3,(mp>>16)&255,(mp>>8)&255,mp&255, 0,0xFF,0x58,4,4,2,24,8);
+  let last=0;
+  ev.forEach(e=>{vlq(e.t-last).forEach(x=>tr.push(x));last=e.t;tr.push((e.o?0x90:0x80)|S.outCh,e.n,e.v);});
+  vlq(Math.max(0,loopSteps*ST-last)).forEach(x=>tr.push(x));tr.push(0xFF,0x2F,0);
+  const hd=[0x4D,0x54,0x68,0x64,0,0,0,6,0,0,0,1,(PPQ>>8)&255,PPQ&255];
+  const L=tr.length,tk=[0x4D,0x54,0x72,0x6B,(L>>24)&255,(L>>16)&255,(L>>8)&255,L&255];
+  download(name,new Blob([new Uint8Array(hd.concat(tk,tr))],{type:'audio/midi'}));
+}
+$('btnMid').onclick=()=>exportMid(pattern,'ProphetLooper_loop.mid');
+$('btnMidPass').onclick=()=>exportMid(viewEvents,'ProphetLooper_pass.mid');
+$('btnJson').onclick=()=>{
+  if(!pattern.length||loopSteps<=0){setMsg('保存するパターンがありません');return;}
+  download('ProphetLooper_pattern.json',new Blob([JSON.stringify({app:'ProphetLooper',v:1,bpm:S.bpm,steps:loopSteps,pattern})],{type:'application/json'}));
+};
+$('btnLoad').onclick=()=>$('loadFile').click();
+$('loadFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const j=JSON.parse(await f.text());
+    const steps=Number(j.steps);
+    if(!Number.isInteger(steps)||steps<1||steps>1024||!Array.isArray(j.pattern))throw new Error('形式が違います');
+    const pat=j.pattern.map(x=>({s:x.s|0,l:Math.max(1,x.l|0),n:clamp(x.n|0,0,127),v:clamp(x.v|0,1,127)})).filter(x=>x.s>=0&&x.s<steps);
+    if(!pat.length)throw new Error('ノートがありません');
+    pat.forEach(x=>{if(x.s+x.l>steps)x.l=steps-x.s;});
+    doStopAll();pattern=pat;loopSteps=steps;loopTicks=steps*TPS;state='looping';loopPlaying=false;
+    if(j.bpm)setBpm(j.bpm);
+    buildPlay('fwd');setMsg('読み込みました。PLAYで再生します');
+  }catch(err){setMsg('読み込み失敗: '+err.message);}
+});
+
+/* ---------- PCキーボード ---------- */
+const KEYMAP={a:0,w:1,s:2,e:3,d:4,f:5,t:6,g:7,y:8,h:9,u:10,j:11,k:12,o:13,l:14,p:15};
+let vOct=4;const vDown=new Map();
+function typing(el){return el&&(el.tagName==='TEXTAREA'||el.tagName==='SELECT'||(el.tagName==='INPUT'&&el.type!=='checkbox'&&el.type!=='range'&&el.type!=='file'));}
+document.addEventListener('keydown',ev=>{
+  if(ev.repeat||ev.metaKey||ev.ctrlKey||ev.altKey||typing(ev.target))return;
+  const k=ev.key.toLowerCase();
+  if(k===' '){ev.preventDefault();(loopPlaying||state==='recording'||state==='armed')?doStopAll():doPlay();return;}
+  if(k==='r'){doRec();return;}
+  if(k==='z'){vOct=Math.max(0,vOct-1);return;}
+  if(k==='x'){vOct=Math.min(8,vOct+1);return;}
+  if(k in KEYMAP&&!vDown.has(k)){
+    const n=clamp(12*(vOct+1)+KEYMAP[k],0,127);vDown.set(k,n);ensureAudio();
+    handleNoteOn(n,96,performance.now(),true);
+  }
+});
+document.addEventListener('keyup',ev=>{
+  const k=ev.key.toLowerCase();
+  if(vDown.has(k)){const n=vDown.get(k);vDown.delete(k);handleNoteOff(n,performance.now(),true);}
+});
+
+/* ---------- タイマー(Workerでバックグラウンド耐性) ---------- */
+function pump(){
+  const now=performance.now();
+  if(S.clockSrc==='internal'){
+    if(transportOn){
+      while(nextTime<now+LOOK){const k=tick,t=nextTime;processTick(k,t);tick++;nextTime+=tickDur();}
+    }
+  }else if(extActive&&now-extLastTime>500){extActive=false;}
+  flush(now+LOOK);
+}
+(function startTimer(){
+  try{
+    const src='let id=setInterval(()=>postMessage(1),10);';
+    const w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+    w.onmessage=pump;
+  }catch(e){setInterval(pump,10);}
+})();
+
+/* ---------- UI: ノブ / 方向パッド / 軌道 ---------- */
+const DIRNAME={fwd:'FORWARD',rev:'REVERSE',rnd:'RANDOM'};
+const DIRCOL={fwd:'#ffb347',rev:'#5aa9ff',rnd:'#5fd38d'};
+const TAU=Math.PI*2;
+
+/* ---------- 天気 × 葉 ---------- */
+const WX={
+  sunny:{n:'SUNNY',c:['#c6e24a','#4fd18b','#ffd84d'],g:'#1d3018',fall:10,sway:22},
+  cloudy:{n:'CLOUDY',c:['#a3c7aa','#82a4bd','#c6c99e'],g:'#1b2431',fall:12,sway:16},
+  rain:{n:'RAIN',c:['#3fc2ad','#5a9be8','#8ae0cf'],g:'#0e2531',fall:46,sway:10,rain:1},
+  snow:{n:'SNOW',c:['#e6f6ef','#a9d9ee','#d2efdc'],g:'#1a2838',fall:14,sway:30,snow:1},
+  storm:{n:'STORM',c:['#b58cff','#ffd84d','#6fd8ff'],g:'#1e1535',fall:60,sway:34,rain:1},
+  fog:{n:'FOG',c:['#b4bfac','#9fb0bd','#cbcdb2'],g:'#232b2d',fall:5,sway:12},
+  night:{n:'NIGHT',c:['#7fd8c7','#8aa4ff','#c9b8ff'],g:'#0b1530',fall:8,sway:18}
+};
+const WXLIST=['auto','sunny','cloudy','rain','snow','storm','fog','night'];
+const WXSND={
+  sunny:{vel:1.08,gate:0.85,prob:1,up:.12,down:0,loose:0,swing:0,echo:0,hv:0,cut:14000,wet:.12},
+  cloudy:{vel:.92,gate:1.15,prob:1,up:.04,down:.04,loose:6,swing:0,echo:0,hv:4,cut:6000,wet:.22},
+  rain:{vel:.9,gate:.7,prob:.9,up:.05,down:.05,loose:10,swing:0,echo:.3,hv:6,cut:4500,wet:.35},
+  snow:{vel:.75,gate:1.5,prob:1,up:.15,down:0,loose:4,swing:0,echo:.15,hv:3,cut:11000,wet:.45},
+  storm:{vel:1.15,gate:.9,prob:.95,up:0,down:.15,loose:12,swing:0,echo:.1,hv:20,cut:9000,wet:.3},
+  fog:{vel:.65,gate:1.8,prob:1,up:0,down:.05,loose:15,swing:0,echo:0,hv:3,cut:1800,wet:.6},
+  night:{vel:.8,gate:1.3,prob:1,up:.03,down:.1,loose:5,swing:10,echo:.08,hv:2,cut:3000,wet:.5}
+};
+let wxWind=0;
+let wxKind='sunny',wxAuto=null,wxTemp=null,leaves=[],parts=[],lastLeafT=performance.now();
+function wmoKind(code,isDay){
+  if([95,96,99].includes(code))return 'storm';
+  if([71,73,75,77,85,86].includes(code))return 'snow';
+  if((code>=51&&code<=67)||(code>=80&&code<=82))return 'rain';
+  if(code===45||code===48)return 'fog';
+  if(code===2||code===3)return 'cloudy';
+  return isDay?'sunny':'night';
+}
+function leafPath(ctx,len,wid){
+  ctx.beginPath();ctx.moveTo(0,0);
+  ctx.bezierCurveTo(len*0.25,-wid,len*0.75,-wid*0.8,len,0);
+  ctx.bezierCurveTo(len*0.75,wid*0.8,len*0.25,wid,0,0);
+  ctx.closePath();
+}
+function seedLeaves(){
+  leaves=[];const n=wxKind==='fog'?20:32;
+  for(let i=0;i<n;i++)leaves.push({x:Math.random(),y:Math.random(),r:14+Math.random()*40,rot:Math.random()*TAU,vr:(Math.random()-.5)*0.7,ph:Math.random()*TAU,ci:i%3,al:0.11+Math.random()*0.17});
+  parts=[];const w=WX[wxKind];
+  if(w.rain)for(let i=0;i<60;i++)parts.push({x:Math.random(),y:Math.random(),l:10+Math.random()*16,s:0.9+Math.random()*0.8});
+  if(w.snow)for(let i=0;i<50;i++)parts.push({x:Math.random(),y:Math.random(),l:1+Math.random()*2.2,s:0.04+Math.random()*0.06,ph:Math.random()*TAU});
+}
+function applyWeather(kind){
+  const w=WX[kind]||WX.sunny;wxKind=WX[kind]?kind:'sunny';
+  DIRCOL.fwd=w.c[0];DIRCOL.rev=w.c[1];DIRCOL.rnd=w.c[2];
+  const st=document.documentElement.style;
+  st.setProperty('--a',w.c[0]);st.setProperty('--b',w.c[1]);st.setProperty('--c',w.c[2]);st.setProperty('--g1',w.g);
+  $('wx').textContent=w.n+((S.wxMode==='auto'&&wxTemp!==null)?'  '+Math.round(wxTemp)+'C':'');
+  seedLeaves();applySynthWx();
+}
+function refreshWeather(){applyWeather(S.wxMode==='auto'?(wxAuto||'sunny'):S.wxMode);}
+async function fetchWeather(){
+  if(S.wxMode!=='auto')return;
+  try{
+    const pos=await new Promise(res=>{
+      if(!navigator.geolocation)return res(null);
+      navigator.geolocation.getCurrentPosition(p=>res([p.coords.latitude,p.coords.longitude]),()=>res(null),{timeout:4000,maximumAge:3600000});
+    });
+    const [lat,lon]=pos||[36.40,138.25];
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat.toFixed(3)+'&longitude='+lon.toFixed(3)+'&current=temperature_2m,weather_code,is_day,wind_speed_10m&wind_speed_unit=ms&timezone=auto');
+    const j=await r.json(),c=j.current;
+    wxAuto=wmoKind(c.weather_code,c.is_day);wxTemp=c.temperature_2m;wxWind=Number(c.wind_speed_10m)||0;
+    refreshWeather();
+    setMsg('天気: '+WX[wxAuto].n+' '+Math.round(wxTemp)+'C'+(pos?'':'(位置情報なし・上田市の天気)'));
+  }catch(e){setMsg('天気を取得できませんでした(SETUPで手動選択できます)');}
+}
+function drawLeaves(now){
+  const c=$('leaves'),ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1;
+  const W=window.innerWidth,H=window.innerHeight;
+  if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const dt=Math.min(0.1,(now-lastLeafT)/1000);lastLeafT=now;
+  const w=WX[wxKind],t=now/1000;
+  for(const l of leaves){
+    l.y+=w.fall*dt*(0.5+l.r/60)/H;
+    l.x+=Math.sin(t*0.8+l.ph)*w.sway*dt/W;
+    l.rot+=l.vr*dt*(1+w.fall/30);
+    if(l.y>1.08){l.y=-0.08;l.x=Math.random();}
+    if(l.x<-0.08)l.x=1.08;if(l.x>1.08)l.x=-0.08;
+    ctx.save();ctx.translate(l.x*W,l.y*H);ctx.rotate(l.rot);ctx.translate(-l.r,0);
+    ctx.globalAlpha=l.al;ctx.fillStyle=w.c[l.ci];leafPath(ctx,l.r*2,l.r*0.55);ctx.fill();
+    ctx.globalAlpha=l.al*1.6;ctx.strokeStyle=w.c[l.ci];ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(-l.r*0.15,0);ctx.lineTo(l.r*1.85,0);ctx.stroke();
+    ctx.restore();
+  }
+  ctx.globalAlpha=1;
+  for(const p of parts){
+    if(w.rain){
+      p.y+=p.s*dt*1.6*(w.fall/46);p.x-=p.s*dt*0.18;
+      if(p.y>1.05){p.y=-0.05;p.x=Math.random()*1.1;}
+      ctx.strokeStyle='rgba(170,210,255,0.22)';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(p.x*W,p.y*H);ctx.lineTo(p.x*W-p.l*0.25,p.y*H+p.l);ctx.stroke();
+    }else{
+      p.y+=p.s*dt;p.x+=Math.sin(t+p.ph)*0.01*dt*6;
+      if(p.y>1.03){p.y=-0.03;p.x=Math.random();}
+      ctx.fillStyle='rgba(235,248,255,0.5)';ctx.beginPath();ctx.arc(p.x*W,p.y*H,p.l,0,TAU);ctx.fill();
+    }
+  }
+}
+(function(){
+  const sel=document.querySelector('[data-s=wxMode]');
+  document.querySelector('[data-s=wxSound]').addEventListener('change',applySynthWx);
+  sel.addEventListener('change',()=>{refreshWeather();if(S.wxMode==='auto')fetchWeather();});
+  $('wx').addEventListener('click',()=>{
+    const i=(WXLIST.indexOf(S.wxMode)+1)%WXLIST.length;
+    S.wxMode=WXLIST[i];sel.value=S.wxMode;refreshWeather();if(S.wxMode==='auto')fetchWeather();
+  });
+})();
+let lastStatus='';
+function setStatus(txt,cls){
+  if(txt===lastStatus)return;lastStatus=txt;
+  const el=$('status');el.textContent=txt;el.className=cls||'';
+}
+
+// ---- ノブ
+const knobRenders=[];
+function mkKnob(k,label,min,max,def,fmt){
+  const el=document.createElement('div');el.className='knob';
+  el.innerHTML='<svg viewBox="0 0 100 100"><path class="trk"/><path class="val"/><circle class="dot" r="4.5"/></svg><div class="kv"></div><div class="kl">'+label+'</div>';
+  const trk=el.querySelector('.trk'),val=el.querySelector('.val'),dot=el.querySelector('.dot'),kv=el.querySelector('.kv');
+  const R=38,P=a=>[50+R*Math.cos(a),50+R*Math.sin(a)];
+  const arc=(a0,a1)=>{const p0=P(a0),p1=P(a1);return 'M'+p0[0]+' '+p0[1]+'A'+R+' '+R+' 0 '+((a1-a0)>Math.PI?1:0)+' 1 '+p1[0]+' '+p1[1];};
+  const A0=Math.PI*0.75,A1=Math.PI*2.25;
+  trk.setAttribute('d',arc(A0,A1));
+  function render(){
+    const f=(S[k]-min)/(max-min),a=A0+(A1-A0)*f;
+    val.setAttribute('d',arc(A0,Math.max(A0+0.001,a)));
+    const p=P(a);dot.setAttribute('cx',p[0]);dot.setAttribute('cy',p[1]);
+    kv.textContent=fmt(S[k]);el.classList.toggle('mod',S[k]!==def);
+  }
+  let y0=0,v0=0;
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);y0=e.clientY;v0=S[k];e.preventDefault();});
+  el.addEventListener('pointermove',e=>{
+    if(!el.hasPointerCapture(e.pointerId))return;
+    const sens=(e.shiftKey?0.2:1)*(max-min)/160;
+    S[k]=clamp(Math.round(v0+(y0-e.clientY)*sens),min,max);render();
+  });
+  el.addEventListener('dblclick',()=>{S[k]=def;render();});
+  el.addEventListener('wheel',e=>{e.preventDefault();S[k]=clamp(S[k]+(e.deltaY<0?1:-1)*Math.max(1,Math.round((max-min)/100)),min,max);render();},{passive:false});
+  $('knobs').appendChild(el);render();knobRenders.push(render);
+}
+const pct=v=>v+'%';
+mkKnob('transpose','TRANSPOSE',-24,24,0,v=>(v>0?'+':'')+v+' st');
+mkKnob('gate','GATE',10,200,90,pct);
+mkKnob('prob','PROB',0,100,100,pct);
+mkKnob('octProb','OCT JUMP',0,100,0,pct);
+mkKnob('swing','SWING',0,60,0,pct);
+mkKnob('humTime','LOOSE',0,40,0,v=>v+' ms');
+mkKnob('velScale','VELOCITY',10,200,100,pct);
+mkKnob('humVel','VEL RANDOM',0,40,0,v=>String(v));
+
+// ---- 方向パッド(三角形)
+const PV={f:[120,28],r:[28,186],x:[212,186]};
+const padC=$('pad');
+const puck={x:120,y:130};
+function padTarget(){
+  if(S.dirMode==='fwd')return PV.f;
+  if(S.dirMode==='rev')return PV.r;
+  if(S.dirMode==='rnd')return PV.x;
+  if(S.dirMode==='pp'){const v=(state==='looping'&&curDir==='rev')?PV.r:PV.f;return v;}
+  const s=(S.wF+S.wR+S.wX)||1,a=S.wF/s,b=S.wR/s,c=S.wX/s;
+  return [a*PV.f[0]+b*PV.r[0]+c*PV.x[0],a*PV.f[1]+b*PV.r[1]+c*PV.x[1]];
+}
+function padSet(px,py){
+  const [x1,y1]=PV.f,[x2,y2]=PV.r,[x3,y3]=PV.x;
+  const d=(y2-y3)*(x1-x3)+(x3-x2)*(y1-y3);
+  let a=((y2-y3)*(px-x3)+(x3-x2)*(py-y3))/d;
+  let b=((y3-y1)*(px-x3)+(x1-x3)*(py-y3))/d;
+  let c=1-a-b;a=Math.max(0,a);b=Math.max(0,b);c=Math.max(0,c);
+  const s=a+b+c||1;
+  S.wF=Math.round(a/s*100);S.wR=Math.round(b/s*100);S.wX=Math.round(c/s*100);
+  S.dirMode='gen';
+}
+let padDrag=false;
+function padEvent(e){
+  const r=padC.getBoundingClientRect();
+  padSet((e.clientX-r.left)/r.width*padC.width,(e.clientY-r.top)/r.height*padC.height);
+}
+padC.addEventListener('pointerdown',e=>{padC.setPointerCapture(e.pointerId);padDrag=true;padEvent(e);});
+padC.addEventListener('pointermove',e=>{if(padDrag)padEvent(e);});
+padC.addEventListener('pointerup',()=>{padDrag=false;});
+document.querySelectorAll('#chips button').forEach(b=>b.addEventListener('click',()=>{
+  S.dirMode=b.dataset.mode;
+  if(S.dirMode==='gen'&&S.wF+S.wR+S.wX===0){S.wF=34;S.wR=33;S.wX=33;}
+}));
+const MODES=['fwd','rev','rnd','pp','gen'];
+function drawPad(){
+  const ctx=padC.getContext('2d');
+  ctx.clearRect(0,0,padC.width,padC.height);
+  const corners=[[PV.f,'FWD','fwd'],[PV.r,'REV','rev'],[PV.x,'RND','rnd']];
+  ctx.beginPath();ctx.moveTo(...PV.f);ctx.lineTo(...PV.r);ctx.lineTo(...PV.x);ctx.closePath();
+  ctx.fillStyle='rgba(255,255,255,0.03)';ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.18)';ctx.lineWidth=1;ctx.stroke();
+  for(const [p,lab,d] of corners){
+    const active=state==='looping'&&loopPlaying&&curDir===d;
+    ctx.fillStyle=DIRCOL[d];ctx.globalAlpha=active?1:0.55;
+    ctx.beginPath();ctx.arc(p[0],p[1],active?9:6,0,TAU);ctx.fill();
+    if(active){ctx.globalAlpha=.25;ctx.beginPath();ctx.arc(p[0],p[1],18,0,TAU);ctx.fill();}
+    ctx.globalAlpha=1;ctx.font='11px HighDef, sans-serif';ctx.textAlign='center';
+    ctx.fillText(lab,p[0],p[1]+(p===PV.f?-14:22));
+  }
+  const tg=padTarget();
+  puck.x+=(tg[0]-puck.x)*0.25;puck.y+=(tg[1]-puck.y)*0.25;
+  const g=ctx.createRadialGradient(puck.x,puck.y,0,puck.x,puck.y,22);
+  g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(puck.x,puck.y,22,0,TAU);ctx.fill();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(puck.x,puck.y,6,0,TAU);ctx.fill();
+}
+
+// ---- MUTATE
+let backup=null;
+function stepScale(n,dir){
+  let g=0;
+  do{n+=dir;g++;}while(S.scale!=='chromatic'&&!(SCALES[S.scale]||[]).includes(mod(n-S.root,12))&&g<13);
+  return n;
+}
+function mutate(){
+  if(state!=='looping'||!pattern.length){setMsg('ループができてから MUTATE できます');return;}
+  backup=JSON.parse(JSON.stringify(pattern));
+  let ch=0;
+  pattern.forEach(e=>{
+    if(Math.random()<0.3){
+      let n=e.n;const dir=Math.random()<.5?-1:1,k=randInt(1,3);
+      for(let i=0;i<k;i++)n=stepScale(n,dir);
+      e.n=clamp(n,0,127);ch++;
+    }
+    if(Math.random()<0.08)e.l=clamp(e.l+(Math.random()<.5?-1:1),1,loopSteps-e.s);
+  });
+  setMsg('MUTATE: '+ch+'音を書き換えました(次の周から反映)');
+}
+$('btnMutate').onclick=mutate;
+$('btnUndo').onclick=()=>{if(backup){pattern=backup;backup=null;setMsg('UNDO しました');}};
+$('gear').onclick=()=>$('drawer').classList.toggle('open');
+$('closeDrawer').onclick=()=>$('drawer').classList.remove('open');
+$('bpm').addEventListener('wheel',e=>{e.preventDefault();setBpm(S.bpm+(e.deltaY<0?1:-1));},{passive:false});
+document.addEventListener('keydown',ev=>{
+  if(ev.repeat||ev.metaKey||ev.ctrlKey||ev.altKey||typing(ev.target))return;
+  const k=ev.key.toLowerCase();
+  if(k==='m')mutate();
+  if(k>='1'&&k<='5'){S.dirMode=MODES[+k-1];}
+});
+
+// ---- 軌道(オービット)
+let hits=[];
+const orbit=$('orbit');
+orbit.addEventListener('pointerdown',e=>{
+  const r=orbit.getBoundingClientRect(),x=(e.clientX-r.left)*(orbit.clientWidth/r.width),y=(e.clientY-r.top)*(orbit.clientHeight/r.height);
+  let best=null,bd=22;
+  for(const h of hits){const d=Math.hypot(h.x-x,h.y-y);if(d<bd){bd=d;best=h;}}
+  if(!best||!best.src)return;
+  if(e.shiftKey){pattern=pattern.filter(p=>p!==best.src);best.src.m=true;setMsg('音を削除しました');}
+  else{best.src.m=!best.src.m;}
+});
+let cDirT='',cSubT='',chipSig='';
+function setCenter(d,s,col){
+  if(d!==cDirT){cDirT=d;$('cDir').textContent=d;}
+  if(s!==cSubT){cSubT=s;$('cSub').textContent=s;}
+  $('cDir').style.color=col||'';
+}
+function drawOrbit(evs,total,head,col,running,pos){
+  const c=orbit,ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1;
+  const w=c.clientWidth,h=c.clientHeight;
+  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const cx=w/2,cy=h/2,rO=w*0.46,rI=w*0.23;
+  // 背景リング
+  ctx.lineWidth=1;
+  for(const [r,a] of [[rO,.22],[(rO+rI)/2,.07],[rI,.18],[rI*0.72,.06]]){
+    ctx.strokeStyle='rgba(255,255,255,'+a+')';ctx.beginPath();ctx.arc(cx,cy,r,0,TAU);ctx.stroke();
+  }
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(-0.75);ctx.translate(-rI*0.78,0);
+  ctx.fillStyle=col;ctx.globalAlpha=0.05;leafPath(ctx,rI*1.56,rI*0.52);ctx.fill();
+  ctx.globalAlpha=0.13;ctx.strokeStyle=col;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(rI*1.5,0);
+  for(let i=1;i<6;i++){const x=rI*0.26*i,y=rI*0.07*(6-i)+rI*0.02;ctx.moveTo(x,0);ctx.lineTo(x+rI*0.18,-y);ctx.moveTo(x,0);ctx.lineTo(x+rI*0.18,y);}
+  ctx.stroke();ctx.restore();ctx.globalAlpha=1;
+  // 拍動
+  if(running){
+    const ph=mod(pos,TPQ)/TPQ;
+    ctx.strokeStyle=col;ctx.globalAlpha=(1-ph)*0.28;ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(cx,cy,rI*0.72+ph*10,0,TAU);ctx.stroke();ctx.globalAlpha=1;
+  }
+  // 目盛り
+  for(let s=0;s<total;s+=4){
+    const a=s/total*TAU-Math.PI/2,big=s%32===0,q=s%8===0;
+    const r0=rO+4,r1=rO+(big?16:q?10:6);
+    ctx.strokeStyle=big?col:'rgba(255,255,255,'+(q?0.35:0.14)+')';ctx.lineWidth=big?2:1;
+    ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);ctx.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);ctx.stroke();
+  }
+  for(let b=0;b<total;b+=32){
+    const a=b/total*TAU-Math.PI/2;
+    ctx.save();ctx.translate(cx+Math.cos(a)*(rO+8),cy+Math.sin(a)*(rO+8));ctx.rotate(a);
+    ctx.fillStyle=col;ctx.globalAlpha=0.9;leafPath(ctx,16,5.5);ctx.fill();ctx.restore();
+  }
+  // 掃引の尾
+  let ha=0;
+  if(head>=0){
+    ha=head/total*TAU-Math.PI/2;
+    try{
+      const g=ctx.createConicGradient(ha-0.9,cx,cy);
+      g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.1432,col+'55');g.addColorStop(0.1433,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,rO,0,TAU);ctx.fill();
+    }catch(e){}
+    ctx.strokeStyle=col;ctx.lineWidth=2;ctx.shadowColor=col;ctx.shadowBlur=14;
+    ctx.beginPath();ctx.moveTo(cx+Math.cos(ha)*rI*0.72,cy+Math.sin(ha)*rI*0.72);ctx.lineTo(cx+Math.cos(ha)*(rO+14),cy+Math.sin(ha)*(rO+14));ctx.stroke();
+    ctx.shadowBlur=0;
+  }
+  // 音
+  hits=[];
+  let lo=48,hi=72;
+  if(evs.length){lo=Math.min(...evs.map(e=>e.n));hi=Math.max(...evs.map(e=>e.n));}
+  if(hi-lo<7){const m=(hi+lo)/2;lo=m-3.5;hi=m+3.5;}
+  const rMin=rI+14,rMax=rO-14;
+  const LW=Math.max(8,w*0.022);
+  for(const e of evs){
+    const a0=e.s/total*TAU-Math.PI/2,a1=(e.s+e.l)/total*TAU-Math.PI/2;
+    const r=rMin+(e.n-lo)/(hi-lo)*(rMax-rMin);
+    const muted=e.src&&e.src.m;
+    let hot=0;
+    if(head>=0&&!muted){const d=mod(head-e.s,total)/total;if(d<0.1)hot=1-d/0.1;}
+    const len=clamp((a1-a0)*r,LW*1.7,w*0.17);
+    const px=cx+Math.cos(a0)*r,py=cy+Math.sin(a0)*r;
+    ctx.save();ctx.translate(px,py);ctx.rotate(a0+Math.PI/2);
+    ctx.fillStyle=col;ctx.strokeStyle=col;
+    leafPath(ctx,len,LW*(muted?0.7:1)*(0.8+0.4*e.v/127));
+    if(muted){ctx.globalAlpha=0.35;ctx.setLineDash([2,4]);ctx.lineWidth=1.2;ctx.stroke();ctx.setLineDash([]);}
+    else{
+      ctx.globalAlpha=(0.55+0.45*(e.v/127))*(0.7+0.3*hot);
+      ctx.shadowColor=col;ctx.shadowBlur=6+20*hot;ctx.fill();ctx.shadowBlur=0;
+      ctx.globalAlpha=0.5;ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(len*0.92,0);ctx.stroke();
+    }
+    ctx.restore();
+    hits.push({x:px+Math.cos(a0+Math.PI/2)*len/2,y:py+Math.sin(a0+Math.PI/2)*len/2,src:e.src});
+  }
+  ctx.setLineDash([]);ctx.shadowBlur=0;ctx.globalAlpha=1;
+}
+
+function draw(){
+  requestAnimationFrame(draw);
+  const now=performance.now();
+  try{
+    let evs=[],total=32,head=-1,col=DIRCOL.fwd;
+    const running=isRunning();
+    const pos=running?posFloat(now):0;
+    let cD='READY',cS='RECを押して、鍵盤を弾き始める',cC='';
+    if(state==='recording'){
+      const el=Math.max(0,(pos-recStartTick)/TPS);
+      evs=pattern.slice();
+      for(const [n,hh] of held)evs.push({s:hh.s,l:Math.max(1,Math.round(el-hh.s)),n,v:hh.v});
+      total=recEndTick!==null?(recEndTick-recStartTick)/TPS:Math.max(32,Math.ceil((el+1)/32)*32);
+      head=el;col='#ff4d6d';
+      setStatus('REC '+(el/32).toFixed(2)+' 小節','rec');
+      cD='REC';cC=col;cS=recEndTick!==null?(el/32).toFixed(1)+' / '+(total/32)+' 小節':(el/32).toFixed(1)+' 小節 — LOOPで確定';
+    }else if(state==='armed'){
+      setStatus(S.startMode==='bar'?'録音待機(次の小節頭)':'録音待機(最初の音で開始)','arm');
+      cD='WAIT';cC='#ffb347';cS=S.startMode==='bar'?'次の小節頭から録音':'鍵盤を弾くと録音スタート';
+    }else if(state==='looping'){
+      evs=viewEvents;total=loopSteps;
+      col=DIRCOL[curDir]||col;
+      if(loopPlaying&&running)head=mod((pos-loopStartTick)/TPS,loopSteps);
+      setStatus(loopPlaying?'PLAY '+(DIRNAME[curDir]||'')+' CYCLE '+(Math.max(0,passIndex)+1):'STOPPED',loopPlaying?'play':'');
+      cD=loopPlaying?(DIRNAME[curDir]||''):'PAUSED';cC=col;
+      cS='CYCLE '+(Math.max(0,passIndex)+1)+' ・ '+(loopSteps/32).toFixed(loopSteps%32?2:0)+' 小節 ・ '+S.bpm+' BPM';
+    }else setStatus('待機','');
+    setCenter(cD,cS,cC);
+    // ボタン状態
+    const rb=$('btnRec');
+    rb.textContent=state==='recording'?'LOOP 確定':state==='armed'?'待機中…':'REC';
+    rb.className=state==='recording'?'live':state==='armed'?'wait':'';
+    $('btnPlay').classList.toggle('on',loopPlaying);
+    document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.dirMode));
+    $('extBpm').textContent=S.clockSrc==='external'?(extActive?'受信中 ≈'+(60000/(extTickDur*TPQ)).toFixed(1)+' BPM':'クロック未受信'):'';
+    drawOrbit(evs,total,head,col,running&&head>=0,pos);
+    drawPad();
+    drawLeaves(now);
+  }catch(e){}
+}
+requestAnimationFrame(draw);
+initMidi();
+refreshWeather();fetchWeather();setInterval(fetchWeather,1800000);
+
+
+/* テスト用フック(通常利用では無害) */
+window.__PL={S,get state(){return state;},get pattern(){return pattern;},get loopSteps(){return loopSteps;},
+  get curDir(){return curDir;},get playSteps(){return playSteps;},doRec,doPlay,draw,mutate,synthOn,synthOff,get sv(){return sv;},setWx:k=>{S.wxMode=k;refreshWeather();},wmoKind,requestLoopEnd,onMidiMessage,
+  handleNoteOn,handleNoteOff,get sounding(){return sounding;},get q(){return q;}};
+})();
+
+</script>
+</body>
+</html>
