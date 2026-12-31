@@ -194,6 +194,9 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:220px var(--o) 240px
   <div class="r"><span>クロック</span><select data-s="clockSrc"><option value="internal">内部(BPM)</option><option value="external">外部(MIDIクロック受信)</option></select><small id="extBpm"></small></div>
   <div class="r"><label><input type="checkbox" data-s="clockOut"> クロック/Start/Stopを出力へ</label></div>
   <div class="r"><label><input type="checkbox" data-s="thru"> 入力をそのまま出力へスルー</label></div>
+  <h3>TOUCH</h3>
+  <div class="r"><label><input type="checkbox" data-s="touchPlay" id="touchPlay"> 円をタッチして演奏(スマホ向け)</label></div>
+  <div class="hint">ONのとき、円を触ると音が鳴ります(外側ほど高い音、ドラッグでなぞれます)。REC中に弾けばそのまま録音されます。音の削除・ミュートはOFFにして操作してください。</div>
   <h3>RECORD</h3>
   <div class="r"><span>録音の長さ</span><select data-s="recBars" data-t="n"><option value="0">手動(LOOPで確定)</option><option value="1">1小節</option><option value="2" selected>2小節</option><option value="4">4小節</option><option value="8">8小節</option><option value="16">16小節</option></select></div>
   <div class="r"><span>録音開始</span><select data-s="startMode"><option value="first">最初の音で開始</option><option value="bar">次の小節頭で開始</option></select></div>
@@ -248,6 +251,7 @@ const randInt=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
   $('scaleSel').innerHTML=Object.entries(sc).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 })();
 const S={bpm:120,dirMode:'gen',transpose:0,octProb:0,prob:100,gate:90,velScale:100,humVel:0,humTime:0,swing:0,wF:50,wR:30,wX:20};
+(function(){const tp=document.getElementById('touchPlay');if(tp&&window.matchMedia&&matchMedia('(pointer:coarse)').matches)tp.checked=true;})();
 document.querySelectorAll('[data-s]').forEach(el=>{
   const k=el.dataset.s;
   const read=()=>el.type==='checkbox'?el.checked:(el.dataset.t==='n'?Number(el.value):el.value);
@@ -1052,7 +1056,39 @@ document.addEventListener('keydown',ev=>{
 // ---- 軌道(オービット)
 let hits=[];
 const orbit=$('orbit');
+/* ---- 円タッチ演奏(スマホ向け) ---- */
+let tpNote=-1,tpId=-1;
+const tDot=document.createElement('div');
+tDot.style.cssText='position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid var(--a);box-shadow:0 0 24px var(--a);pointer-events:none;opacity:0;transition:opacity .15s;z-index:3';
+$('stage').appendChild(tDot);
+function tpPitch(e){
+  const r=orbit.getBoundingClientRect(),w=r.width,x=e.clientX-r.left-w/2,y=e.clientY-r.top-r.height/2;
+  const rad=Math.hypot(x,y),rI=w*0.23,rO=w*0.46;
+  const f=clamp((rad-rI)/(rO-rI),0,1);
+  return {n:clamp(snap(Math.round(48+f*24)+S.transpose),0,127),px:e.clientX-r.left,py:e.clientY-r.top};
+}
+function tpMove(e){
+  const q=tpPitch(e);tDot.style.left=q.px+'px';tDot.style.top=q.py+'px';
+  if(q.n!==tpNote){
+    if(tpNote>=0)handleNoteOff(tpNote,performance.now(),true);
+    tpNote=q.n;handleNoteOn(tpNote,100,performance.now(),true);
+  }
+}
+function tpEnd(){
+  if(tpNote>=0)handleNoteOff(tpNote,performance.now(),true);
+  tpNote=-1;tpId=-1;tDot.style.opacity=0;
+}
 orbit.addEventListener('pointerdown',e=>{
+  if(!S.touchPlay||tpId!==-1)return;
+  e.preventDefault();ensureAudio();
+  orbit.setPointerCapture(e.pointerId);tpId=e.pointerId;tDot.style.opacity=1;tpMove(e);
+});
+orbit.addEventListener('pointermove',e=>{if(e.pointerId===tpId)tpMove(e);});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>orbit.addEventListener(ev,e=>{if(e.pointerId===tpId)tpEnd();}));
+function applyTouchMode(){orbit.style.touchAction=S.touchPlay?'none':'';if(!S.touchPlay&&tpId!==-1)tpEnd();}
+$('touchPlay').addEventListener('change',applyTouchMode);applyTouchMode();
+orbit.addEventListener('pointerdown',e=>{
+  if(S.touchPlay)return;
   const r=orbit.getBoundingClientRect(),x=(e.clientX-r.left)*(orbit.clientWidth/r.width),y=(e.clientY-r.top)*(orbit.clientHeight/r.height);
   let best=null,bd=22;
   for(const h of hits){const d=Math.hypot(h.x-x,h.y-y);if(d<bd){bd=d;best=h;}}
@@ -1151,7 +1187,7 @@ function draw(){
     let evs=[],total=32,head=-1,col=DIRCOL.fwd;
     const running=isRunning();
     const pos=running?posFloat(now):0;
-    let cD='READY',cS='RECを押して、鍵盤を弾き始める',cC='';
+    let cD='READY',cS=S.touchPlay?'RECを押して、円をタッチして演奏':'RECを押して、鍵盤を弾き始める',cC='';
     if(state==='recording'){
       const el=Math.max(0,(pos-recStartTick)/TPS);
       evs=pattern.slice();
